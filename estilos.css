@@ -2252,3 +2252,154 @@ section.institutional {
     .institutional .revealed, .institution-heading.revealed .institution-subtitle { animation: none !important; }
     .institution-drawer, .institution-menu, .institution-photo img { transition: none !important; }
 }
+
+/* =====================================================
+   MICROINTERACCIONES FLUIDAS — COMPUTGUS
+   Compatible con el index.html actual; sin dependencias nuevas.
+   La navegación por anclas usa el desplazamiento nativo.
+   El CSS no controla la transición a páginas externas de Google Sites.
+   ===================================================== */
+:root {
+    --motion-out: cubic-bezier(.16, 1, .3, 1);
+    --motion-in-out: cubic-bezier(.4, 0, .2, 1);
+    --motion-press: cubic-bezier(.2, .75, .25, 1);
+}
+
+html { scroll-behavior: smooth; }
+:where(a, button) { touch-action: manipulation; }
+
+/* Panel lateral: desplazamiento continuo, sin animar ancho ni posición. */
+.institution-drawer {
+    transition: transform 380ms var(--motion-out);
+    will-change: transform;
+    filter: none;
+}
+.institution-drawer.is-open {
+    transition: transform 460ms var(--motion-out);
+}
+.institution-menu {
+    /* El panel permanece visible hasta que termina de deslizarse. */
+    visibility: hidden;
+    opacity: 0;
+    box-shadow: 0 10px 22px rgba(0,0,0,.38);
+    transition: opacity 300ms var(--motion-in-out), visibility 0s linear 380ms;
+}
+.institution-drawer.is-open .institution-menu {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 300ms var(--motion-out), visibility 0s;
+}
+.institution-toggle {
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 240ms ease, border-color 240ms ease,
+        box-shadow 280ms ease, color 240ms ease;
+}
+.institution-toggle > svg:first-child {
+    transition: transform 320ms var(--motion-out);
+}
+.institution-toggle:active > svg:first-child { transform: scale(.86); transition-duration: 100ms; }
+.institution-chevron { transition: transform 440ms var(--motion-out); }
+.institution-drawer.is-open .institution-toggle { border-color: var(--cyan); }
+
+/* Entrada escalonada de los elementos del menú. */
+.institution-menu > :where(.institution-menu-kicker, strong, p, a) {
+    opacity: 0;
+    translate: -12px 0;
+    transition: opacity 170ms ease, translate 250ms var(--motion-out),
+        scale 300ms var(--motion-out), background-color 200ms ease,
+        color 200ms ease, border-color 200ms ease;
+}
+.institution-drawer.is-open .institution-menu > :where(.institution-menu-kicker, strong, p, a) {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 300ms, 420ms, 300ms, 200ms, 200ms, 200ms;
+    transition-delay: var(--entry-delay, 0ms), var(--entry-delay, 0ms), 0ms, 0ms, 0ms, 0ms;
+}
+.institution-menu > strong { --entry-delay: 30ms; }
+.institution-menu > p { --entry-delay: 60ms; }
+.institution-menu > .institution-menu-link { --entry-delay: 90ms; }
+.institution-menu > .institution-menu-home { --entry-delay: 120ms; }
+.institution-menu-link > span { transition: transform 300ms var(--motion-out); }
+
+/* Respuesta táctil inmediata y retorno suave al soltar. */
+.main-button, .institution-return, .btn, .nav-links a {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 360ms var(--motion-out), color 180ms ease,
+        background-color 180ms ease, border-color 180ms ease, box-shadow 240ms ease;
+}
+.nav-links a { display: inline-block; }
+.nav-links a::after { width: 100%; transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--motion-out); }
+.nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+    .institution-toggle:hover { box-shadow: 0 0 20px rgba(0,234,255,.30); }
+    .institution-menu-link:hover > span { transform: translateX(3px); }
+    .institution-menu-link:hover, .institution-menu-home:hover { scale: 1.015; }
+    .main-button:hover { transform: translateY(-3px) scale(1.035); }
+    .institution-return:hover { transform: translateY(-2px) scale(1.025); }
+}
+.main-button:active, .institution-return:active, .btn:active, .nav-links a:active {
+    transform: scale(.96);
+    transition-duration: 100ms;
+}
+.institution-drawer.is-open .institution-menu > a:active {
+    scale: .96;
+    transition-duration: 300ms, 420ms, 100ms, 120ms, 120ms, 120ms;
+}
+
+/* Títulos: el brillo original sigue activo, sin reiniciar el degradado al pasar el mouse. */
+.hero h1, .hero h1:hover {
+    animation: computgusFlow 6s linear infinite;
+    filter: drop-shadow(0 0 12px rgba(0,229,255,.25));
+    transition: transform 480ms var(--motion-out);
+}
+.hero h1::before { transition: transform 520ms var(--motion-out), opacity 350ms ease; }
+.hero h1 span { transition: transform 420ms var(--motion-out), text-shadow 300ms ease; }
+.hero h1:hover span { letter-spacing: 8px; }
+.hero.hero-offscreen h1 { animation-play-state: paused; }
+.institution-heading h2, .institution-subtitle {
+    transition: scale 450ms var(--motion-out), color 260ms ease;
+    transform-origin: center;
+}
+@media (hover: hover) and (pointer: fine) {
+    .hero h1:hover { transform: scale(1.035); }
+    .institution-heading h2:hover, .institution-subtitle:hover { scale: 1.015; }
+}
+.hero h1:active { transform: scale(.98); transition-duration: 110ms; }
+.institution-heading h2:active, .institution-subtitle:active { scale: .985; transition-duration: 110ms; }
+
+/* Aparición suave al llegar a la sección mediante el menú o el scroll. */
+@keyframes institutionReveal {
+    from { opacity: .35; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes institutionSubtitle {
+    from { opacity: .35; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.institutional .revealed { animation: institutionReveal 580ms var(--motion-out) both; }
+.institution-heading.revealed .institution-subtitle { animation: institutionSubtitle 600ms var(--motion-out) 90ms both; }
+
+@media (max-width: 700px) {
+    .hero h1:hover span { letter-spacing: clamp(2px,1vw,5px); }
+    .institution-drawer { bottom: max(20px, env(safe-area-inset-bottom)); }
+    .institution-menu { max-height: 75vh; overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (hover: none) {
+    .hero h1:hover:not(:active), .main-button:hover:not(:active), .institution-return:hover:not(:active) { transform: none; }
+    .hero h1:hover span { transform: none; }
+    .institution-menu-link:hover, .institution-menu-home:hover { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    .institution-drawer, .institution-menu, .institution-menu > *,
+    .institution-drawer.is-open .institution-menu > *, .institution-chevron,
+    .institution-toggle > svg, .hero h1, .hero h1 span,
+    .institution-heading h2, .institution-subtitle, .main-button,
+    .institution-return, .btn, .nav-links a, .nav-links a::after {
+        transition: none !important;
+        animation: none !important;
+    }
+    .hero h1:hover, .hero h1:active, .main-button:hover, .main-button:active,
+    .institution-return:hover, .institution-return:active { transform: none !important; }
+    .institutional .revealed, .institution-heading.revealed .institution-subtitle { animation: none !important; }
+}
