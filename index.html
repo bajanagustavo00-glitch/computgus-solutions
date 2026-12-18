@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 </head>
 
@@ -26,7 +26,7 @@
 
     <header>
 
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Navegación principal">
 
             <div class="logo">
                 <span>CG</span>
@@ -53,14 +53,42 @@
 
     </header>
 
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+    <!-- MENÚ LATERAL INSTITUCIONAL: mouse, teclado y pantalla táctil -->
+    <aside class="institution-drawer" id="institution-drawer" aria-label="Acceso institucional">
+        <button class="institution-toggle" id="institution-toggle" type="button"
+                aria-label="Abrir o cerrar menú institucional"
+                aria-controls="institution-menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10 12 4l9 6M5 10v9m5-9v9m4-9v9m5-9v9M3 20h18"/>
+            </svg>
+            <span>INSTITUCIONAL</span>
+            <svg class="institution-chevron" viewBox="0 0 24 24" width="15" height="15"
+                 fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m9 5 7 7-7 7"/>
+            </svg>
+        </button>
+        <div class="institution-menu" id="institution-menu" inert>
+            <span class="institution-menu-kicker">VÍNCULO EDUCATIVO</span>
+            <strong>Francisco Huerta Rendón</strong>
+            <p>Conoce nuestra institución y el proyecto interdisciplinario.</p>
+            <a class="institution-menu-link" href="#institucional">Conocer la institución <span aria-hidden="true">→</span></a>
+            <a class="institution-menu-home" href="#inicio">Volver al inicio</a>
+        </div>
+    </aside>
+    <noscript><a class="institution-nojs" href="#institucional">Institucional</a></noscript>
+
+
 
     <!-- =========================
          SECCIÓN PRINCIPAL
     ========================== -->
 
-    <main>
+    <main id="contenido-principal">
 
-        <section class="hero">
+        <section class="hero" id="inicio">
 
             <div class="hero-content">
 
@@ -112,10 +140,6 @@
 
 </section>
 
-            </p>
-
-        </section>
-
 
         <!-- =========================
              IMAGEN
@@ -141,7 +165,8 @@
             -->
 
             <img src="ComputGus.webp"
-                 alt="ComputGus Solutions y tecnología">
+                 alt="ComputGus Solutions y tecnología"
+                 loading="lazy" decoding="async">
 
         </section>
 
@@ -429,6 +454,65 @@
 
         </section>
 
+
+        <!-- =====================================================
+             APARTADO INSTITUCIONAL
+             Colocar estas imágenes junto a index.html:
+             logo.webp | colegio.webp | Momentos cívicos.jpg
+             ===================================================== -->
+        <section class="institutional" id="institucional" aria-labelledby="institution-title" tabindex="-1">
+            <div class="institution-inner">
+                <div class="institution-heading" data-reveal>
+                    <div class="institution-emblem">
+                        <img src="logo.webp" alt="Escudo de la Unidad Educativa Particular Francisco Huerta Rendón"
+                             width="256" height="259" loading="lazy" decoding="async">
+                    </div>
+                    <p class="institution-eyebrow">EDUCACIÓN · IDENTIDAD · FUTURO</p>
+                    <h2 id="institution-title">Unidad Educativa Particular<br><span>Francisco Huerta Rendón</span></h2>
+                    <p class="institution-subtitle">Proyecto Interdisciplinario de Diseño y Desarrollo Web</p>
+                    <span class="institution-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="institution-story">
+                    <article class="institution-copy institution-copy-intro" data-reveal>
+                        <span class="institution-number">01 / IDENTIDAD INSTITUCIONAL</span>
+                        <h3>Una educación con historia y propósito</h3>
+                        <p>La Unidad Educativa Particular Francisco Huerta Rendón es una institución educativa ubicada en Guayaquil. Ofrece Educación General Básica (EGB) y Bachillerato en modalidad presencial, jornada vespertina y régimen Costa. Lleva el nombre del profesor, historiador, arqueólogo y educador guayaquileño Francisco Huerta Rendón (primer decano de dicha facultad), y se proyecta como un centro orientado a la formación integral, científico-tecnológica y en valores, con énfasis en la identidad personal, regional y nacional, así como en metodologías que favorecen el desarrollo del pensamiento.</p>
+                    </article>
+                    <figure class="institution-photo" data-reveal>
+                        <img src="colegio.webp" alt="Comunidad estudiantil y docentes de la institución en una actividad académica"
+                             width="522" height="383" loading="lazy" decoding="async">
+                        <figcaption>Comunidad educativa · Formación y liderazgo</figcaption>
+                    </figure>
+
+                    <figure class="institution-photo institution-photo-civic" data-reveal>
+                        <img src="Momentos%20c%C3%ADvicos.jpg" alt="Estudiantes participando en una ceremonia cívica con la bandera del Ecuador"
+                             width="547" height="365" loading="lazy" decoding="async">
+                        <figcaption>Momentos cívicos · Identidad y participación</figcaption>
+                    </figure>
+                    <article class="institution-copy institution-copy-campus" data-reveal>
+                        <span class="institution-number">02 / EXPERIENCIA ACADÉMICA</span>
+                        <h3>Aprender en un entorno universitario</h3>
+                        <p>Estudiar en la Unidad Educativa Particular Francisco Huerta Rendón es una excelente oportunidad para quienes buscan una formación de calidad en un entorno cercano a la vida universitaria. Al formar parte de la Facultad de Filosofía, Letras y Ciencias de la Educación de la Universidad de Guayaquil, los estudiantes se benefician de un ambiente académico enriquecido, con docentes comprometidos y actividades que fortalecen tanto el aprendizaje como el desarrollo personal y social.</p>
+                    </article>
+                </div>
+
+                <article class="institution-copy institution-copy-benefits" data-reveal>
+                    <span class="institution-number">03 / OPORTUNIDADES Y BENEFICIOS</span>
+                    <h3>Formación integral para el futuro</h3>
+                    <p>Entre los beneficios destacan su vinculación directa con la Universidad de Guayaquil, lo que facilita el acceso a recursos académicos, prácticas docentes y un entorno de aprendizaje más cercano a la educación superior; la oferta de EGB y Bachillerato en jornada vespertina, ideal para quienes necesitan flexibilidad; y un enfoque en la formación integral que incluye desarrollo de habilidades.</p>
+                    <div class="institution-highlights" aria-label="Beneficios destacados">
+                        <div><strong>01</strong><span>Vinculación universitaria</span></div>
+                        <div><strong>02</strong><span>Educación y formación integral</span></div>
+                        <div><strong>03</strong><span>Ciencia, tecnología y valores</span></div>
+                    </div>
+                </article>
+                <div class="institution-end" data-reveal>
+                    <a href="#inicio" class="institution-return">← Volver a ComputGus</a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
 
@@ -457,6 +541,86 @@
 
     </footer>
 
+
+
+    <script>
+        // Menú lateral accesible: se despliega al acercar el cursor,
+        // también funciona con clic, toque, Enter, espacio y Escape.
+        (() => {
+            const drawer = document.getElementById('institution-drawer');
+            const toggle = document.getElementById('institution-toggle');
+            const menu = document.getElementById('institution-menu');
+            let pinned = false;
+            const setOpen = (open) => {
+                drawer.classList.toggle('is-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                menu.inert = !open;
+            };
+            drawer.addEventListener('pointerenter', (event) => {
+                if (event.pointerType === 'mouse') setOpen(true);
+            });
+            drawer.addEventListener('pointerleave', (event) => {
+                if (event.pointerType === 'mouse' && !pinned && !menu.contains(document.activeElement)) setOpen(false);
+            });
+            toggle.addEventListener('click', () => {
+                // El primer clic fija el menú abierto; el segundo lo cierra.
+                pinned = !pinned;
+                setOpen(pinned);
+            });
+            drawer.addEventListener('focusout', (event) => {
+                if (!drawer.contains(event.relatedTarget) && !drawer.matches(':hover')) {
+                    pinned = false;
+                    setOpen(false);
+                }
+            });
+            document.addEventListener('pointerdown', (event) => {
+                if (!drawer.contains(event.target)) {
+                    pinned = false;
+                    setOpen(false);
+                }
+            });
+            drawer.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    pinned = false;
+                    toggle.focus({preventScroll: true});
+                    setOpen(false);
+                }
+            });
+            menu.addEventListener('click', (event) => {
+                const link = event.target.closest('a');
+                if (!link) return;
+                pinned = false;
+                setOpen(false);
+                const target = document.getElementById(link.hash.slice(1));
+                if (target) {
+                    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+                    target.focus({preventScroll: true});
+                }
+            });
+
+            // Aparición progresiva una sola vez: sin listeners continuos de scroll.
+            // Si el navegador no soporta IntersectionObserver, el contenido sigue visible.
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {threshold: 0.12});
+                document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+                // Pausa los efectos decorativos de la portada cuando queda fuera de pantalla.
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    new IntersectionObserver(([entry]) => {
+                        hero.classList.toggle('hero-offscreen', !entry.isIntersecting);
+                    }).observe(hero);
+                }
+            }
+        })();
+    </script>
 
 </body>
 </html>
